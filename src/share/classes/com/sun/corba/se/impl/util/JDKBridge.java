@@ -121,7 +121,9 @@ public class JDKBridge {
     private static final String LOCAL_CODEBASE_KEY = "java.rmi.server.codebase";
     private static final String USE_CODEBASE_ONLY_KEY = "java.rmi.server.useCodebaseOnly";
     private static String localCodebase = null;
-    private static boolean useCodebaseOnly;
+    // Default true: remote CDR codebase URLs are not loaded unless the
+    // operator sets java.rmi.server.useCodebaseOnly=false.
+    private static boolean useCodebaseOnly = true;
 
     static {
         setCodebaseProperties();
@@ -162,6 +164,8 @@ public class JDKBridge {
         );
         if (prop != null && prop.trim().length() > 0) {
             useCodebaseOnly = Boolean.valueOf(prop).booleanValue();
+        } else {
+            useCodebaseOnly = true;
         }
     }
 
