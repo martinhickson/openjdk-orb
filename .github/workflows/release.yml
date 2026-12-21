@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: 'Release version (e.g., 10.2.0.1-bravura-1)'
+        description: 'Release version (e.g., 10.2.0.3-bravura-3)'
         required: true
-        default: '10.2.0.1-bravura-1'
+        default: '10.2.0.3-bravura-3'
         type: string
       source_branch:
         description: 'Branch to release from'
         required: true
-        default: 'fix/cves'
+        default: 'maintenance'
         type: string
       deploy_to_github_packages:
         description: 'Publish to GitHub Packages'
@@ -65,11 +65,11 @@ jobs:
           fi
           if [[ "${RELEASE_VERSION}" =~ ^10\.2\.0\.([0-9]+)-bravura-([0-9]+)$ ]]; then
             if [ "${BASH_REMATCH[1]}" != "${BASH_REMATCH[2]}" ]; then
-              echo "::error::Release version ${RELEASE_VERSION} must repeat the same number, for example 10.2.0.1-bravura-1"
+              echo "::error::Release version ${RELEASE_VERSION} must repeat the same number, for example 10.2.0.3-bravura-3"
               exit 1
             fi
           else
-            echo "::error::Release version ${RELEASE_VERSION} must look like 10.2.0.1-bravura-1"
+            echo "::error::Release version ${RELEASE_VERSION} must look like 10.2.0.3-bravura-3"
             exit 1
           fi
         env:
@@ -122,9 +122,11 @@ jobs:
             exit 0
           fi
           # The fork publishes under the owner's groupId. The build parent
-          # stays org.jboss:jboss-parent.
+          # stays org.jboss:jboss-parent. Central Overview identity is
+          # rewritten in the same step, before the build that produces the POM.
           export FORK_GROUP_ID=io.github.martinhickson
           bash .github/scripts/rewrite-fork-groups.sh "${FORK_GROUP_ID}" .
+          bash .github/scripts/rewrite-published-metadata.sh "${TAG_NAME}" pom.xml
           echo "PUBLISHED_GROUP_ID=${FORK_GROUP_ID}" >> "${GITHUB_ENV}"
 
       - name: Build the release jar
