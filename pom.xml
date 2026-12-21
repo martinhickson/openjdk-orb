@@ -8,9 +8,9 @@
         <version>55</version>
     </parent>
 
-    <groupId>org.jboss.openjdk-orb</groupId>
+    <groupId>io.github.martinhickson</groupId>
     <artifactId>openjdk-orb</artifactId>
-    <version>10.2.0.Final</version>
+    <version>10.2.0.2-bravura-2</version>
     <packaging>jar</packaging>
     <description>JBoss repackaging of the OpenJDK ORB</description>
 
