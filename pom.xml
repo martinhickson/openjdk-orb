@@ -8,11 +8,11 @@
         <version>55</version>
     </parent>
 
-    <groupId>org.jboss.openjdk-orb</groupId>
+    <groupId>io.github.martinhickson</groupId>
     <artifactId>openjdk-orb</artifactId>
-    <version>10.2.0.Final</version>
+    <version>10.2.0.3-bravura-3</version>
     <packaging>jar</packaging>
-    <description>JBoss repackaging of the OpenJDK ORB</description>
+    <description>Repackaging of the OpenJDK ORB</description>
 
     <name>OpenJDK ORB</name>
 
@@ -25,11 +25,45 @@
     </licenses>
 
     <scm>
-        <connection>scm:git:https://github.com/jboss/openjdk-orb.git</connection>
-        <developerConnection>scm:git:https://github.com/jboss/openjdk-orb.git</developerConnection>
-        <url>https://github.com/jboss/openjdk-orb</url>
-        <tag>HEAD</tag>
+        <connection>scm:git:https://github.com/martinhickson/openjdk-orb.git</connection>
+        <developerConnection>scm:git:https://github.com/martinhickson/openjdk-orb.git</developerConnection>
+        <url>https://github.com/martinhickson/openjdk-orb</url>
+        <tag>v10.2.0.3-bravura-3-release</tag>
     </scm>
+
+    <url>https://github.com/martinhickson/openjdk-orb</url>
+
+    <organization>
+        <name>Martin Hickson</name>
+        <url>https://github.com/martinhickson</url>
+    </organization>
+
+    <developers>
+        <developer>
+            <id>jboss.org</id>
+            <name>JBoss.org Community</name>
+            <organization>JBoss.org</organization>
+            <organizationUrl>http://www.jboss.org</organizationUrl>
+        </developer>
+        <developer>
+            <id>martinhickson</id>
+            <name>Martin Hickson</name>
+            <url>https://github.com/martinhickson</url>
+            <roles>
+                <role>fork maintainer</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/martinhickson/openjdk-orb/issues</url>
+    </issueManagement>
+
+    <ciManagement>
+        <system>GitHub Actions</system>
+        <url>https://github.com/martinhickson/openjdk-orb/actions</url>
+    </ciManagement>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
